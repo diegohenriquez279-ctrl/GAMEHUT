@@ -129,6 +129,13 @@ const AREAS = [
         href: 'servicio/busser/',
         idsRecord: ['servicio-busser'],
         formato: 'puntos'          // récord por PUNTOS, igual que LESA
+      },
+      {
+        /* Tarjeta bloqueada: solo un aviso. Sin href ni archivos del juego en este repo. */
+        num: 'servicio-proximo',
+        nombre: 'Próximamente',
+        desc: 'Estamos preparando un nuevo juego de servicio',
+        bloqueado: true
       }
     ]
   },
@@ -301,7 +308,8 @@ function fondoArea(area) {
 
 function renderSelector() {
   $selector.innerHTML = AREAS.map(function (area) {
-    const n = area.juegos.length;
+    /* Los juegos bloqueados se muestran, pero no cuentan como disponibles */
+    const n = area.juegos.filter(function (j) { return !j.bloqueado; }).length;
     return (
       '<button class="area-card reveal" role="tab" id="tab-' + area.id + '" ' +
         'aria-selected="false" tabindex="-1" aria-controls="detalle-area" ' +
@@ -342,6 +350,21 @@ function renderSelector() {
 
 function renderDetalle(area) {
   const juegosHTML = area.juegos.map(function (juego, i) {
+    /* Juego bloqueado: tarjeta informativa, sin enlace (no se puede abrir ni enfocar) */
+    if (juego.bloqueado) {
+      return (
+        '<div class="juego-card juego-bloqueado reveal" ' +
+          'style="transition-delay:' + (i * 70) + 'ms">' +
+          '<span class="juego-nombre">' + esc(juego.nombre) + '</span>' +
+          '<span class="juego-desc">' + esc(juego.desc) + '</span>' +
+          '<span class="juego-foot">' +
+            '<span class="record">Bloqueado</span>' +
+            '<span aria-hidden="true">🔒</span>' +
+          '</span>' +
+        '</div>'
+      );
+    }
+
     let chip;
     let etiqueta = 'Récord';
     if (juego.formato === 'libre') {

@@ -246,6 +246,16 @@ a { color: inherit; }
 }
 .juego-card:hover .flecha { transform: translateX(5px); }
 
+/* Juego bloqueado ("Próximamente"): sin enlace y sin efecto al pasar el cursor */
+.juego-card.juego-bloqueado,
+.juego-card.juego-bloqueado:hover {
+  cursor: default;
+  border-style: dashed;
+  border-color: var(--line);
+}
+.juego-card.juego-bloqueado:hover { transform: none; }
+.juego-bloqueado .juego-nombre { color: var(--muted); }
+
 .juego-nombre { font-size: 1.12rem; font-weight: 700; }
 .juego-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
 

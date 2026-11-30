@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Página de aviso: sin scripts, sin conexiones externas y sin contenido del juego. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#111111">
+  <title>Próximamente · GameHut</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100vh; min-height: 100dvh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      background: #111; color: #fff;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5;
+    }
+    main {
+      width: 100%; max-width: 420px; overflow: hidden;
+      background: #1c1c1c; border: 1px solid #2e2e2e; border-radius: 16px; text-align: center;
+    }
+    .mantel { height: 16px; background: repeating-conic-gradient(#d32f2f 0 25%, #fff 0 50%) 0 0 / 16px 16px; }
+    .cabecera {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 18px; border-bottom: 1px dashed #3a3a3a;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .mesa { background: #d32f2f; border-radius: 6px; padding: 4px 8px; }
+    .cuerpo { padding: 30px 22px 28px; }
+    .candado { font-size: 40px; }
+    h1 { margin: 8px 0; font-size: 26px; }
+    p { color: #b8b8b8; }
+    a {
+      display: block; margin-top: 24px; padding: 14px;
+      border-radius: 12px; background: #d32f2f; color: #fff; font-weight: 700; text-decoration: none;
+    }
+    a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mantel" aria-hidden="true"></div>
+    <div class="cabecera"><span>Servicio</span><span class="mesa">Mesa 02</span></div>
+    <div class="cuerpo">
+      <div class="candado" aria-hidden="true">🔒</div>
+      <h1>Próximamente</h1>
+      <p>Este juego todavía no está disponible. Vuelve a entrar desde este mismo enlace cuando te avisen.</p>
+      <a href="../../index.html">Ir a GameHut</a>
+    </div>
+  </main>
+</body>
+</html>
