@@ -131,11 +131,12 @@ const AREAS = [
         formato: 'puntos'          // récord por PUNTOS, igual que LESA
       },
       {
-        /* Tarjeta bloqueada: solo un aviso. Sin href ni archivos del juego en este repo. */
-        num: 'servicio-proximo',
-        nombre: 'Próximamente',
-        desc: 'Estamos preparando un nuevo juego de servicio',
-        bloqueado: true
+        num: 'servicio-mesa-02',
+        nombre: '¡Pruébala!',
+        desc: 'Conocé las nuevas pizzas, recomendalas y animá al cliente a pedirlas',
+        href: 'servicio/mesa-02/',
+        idsRecord: ['servicio-mesa-02'],
+        formato: 'puntos'
       }
     ]
   },
